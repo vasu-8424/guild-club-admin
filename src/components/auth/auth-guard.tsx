@@ -16,12 +16,13 @@ export function AdminAuthGuard({ children }: { children: React.ReactNode }) {
     }
 
     fetch("/api/auth/verify", { cache: "no-store" })
-      .then((res) => {
+      .then(async (res) => {
         if (!isMounted) return;
         if (res.ok) {
           setIsAuthenticated(true);
         } else {
           setIsAuthenticated(false);
+          await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
           window.location.href = "/login";
         }
       })
