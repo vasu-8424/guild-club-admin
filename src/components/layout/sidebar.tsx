@@ -16,7 +16,6 @@ import {
   ChevronRight,
   X
 } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
 import { useState, useEffect } from "react";
 import { AdminRole } from "@/types/database";
 import { useMobileNav } from "./mobile-nav-context";
@@ -49,33 +48,21 @@ export function AdminSidebar() {
   const [isSigningOut, setIsSigningOut] = useState(false);
 
   useEffect(() => {
-    try {
-      const supabase = createClient();
-      supabase.auth.getUser().then(({ data }) => {
-        if (data?.user?.email) {
-          setAdminEmail(data.user.email);
+    fetch("/api/auth/verify", { cache: "no-store" })
+      .then(async (res) => {
+        if (res.ok) {
+          const d = await res.json();
+          if (d.admin?.role) setAdminRole(d.admin.role);
+          if (d.admin?.email) setAdminEmail(d.admin.email);
         }
-      });
-
-      fetch("/api/auth/verify")
-        .then(async (res) => {
-          if (res.ok) {
-            const d = await res.json();
-            if (d.admin?.role) setAdminRole(d.admin.role);
-            if (d.admin?.email) setAdminEmail(d.admin.email);
-          }
-        })
-        .catch(() => {});
-    } catch {
-      // Ignored if client not ready
-    }
+      })
+      .catch(() => {});
   }, []);
 
   const handleSignOut = async () => {
     setIsSigningOut(true);
     try {
-      const supabase = createClient();
-      await supabase.auth.signOut();
+      await fetch("/api/auth/logout", { method: "POST" });
       window.location.href = "/login";
     } catch {
       window.location.href = "/login";

@@ -60,7 +60,22 @@ export async function verifyAdminAuth(req?: NextRequest): Promise<
     };
   }
 
-  // 3. Check admin_users table first
+  return verifyAdminUser(user);
+}
+
+/**
+ * Verifies that an authenticated Supabase user holds active admin or staff privileges.
+ */
+export async function verifyAdminUser(user: {
+  id: string;
+  email?: string;
+}): Promise<
+  | { authorized: true; admin: VerifiedAdmin }
+  | { authorized: false; response: NextResponse }
+> {
+  const adminClient = getAdminClient();
+
+  // 1. Check admin_users table first
   try {
     const { data: adminRecord, error: adminErr } = await adminClient
       .from("admin_users")

@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 import { 
   ShieldCheck, 
   Lock, 
@@ -17,7 +15,6 @@ import {
 } from "lucide-react";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -26,19 +23,23 @@ export default function LoginPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    // Check if session already exists
-    try {
-      const supabase = createClient();
-      supabase.auth.getSession().then(({ data }) => {
-        if (data?.session?.user) {
+    // Check if session already exists via same-origin API (avoids cross-origin/ISP blocks)
+    let active = true;
+    fetch("/api/auth/verify", { cache: "no-store" })
+      .then((res) => {
+        if (!active) return;
+        if (res.ok) {
           window.location.href = "/";
         } else {
           setCheckingAuth(false);
         }
+      })
+      .catch(() => {
+        if (active) setCheckingAuth(false);
       });
-    } catch {
-      setCheckingAuth(false);
-    }
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -47,38 +48,29 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const supabase = createClient();
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password: password,
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+        }),
       });
 
-      if (error) {
-        throw error;
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setErrorMsg(data.error || "Invalid login credentials. Please try again.");
+        setLoading(false);
+        return;
       }
 
-      if (data.user) {
-        // Verify admin rights via API
-        const res = await fetch("/api/auth/verify", {
-          headers: {
-            Authorization: `Bearer ${data.session?.access_token}`,
-          },
-        });
-
-        if (!res.ok) {
-          await supabase.auth.signOut();
-          setErrorMsg(
-            "Access Denied: This account does not possess staff or administrator credentials for Guild Club."
-          );
-          setLoading(false);
-          return;
-        }
-
-        // Full page reload so middleware and server components pick up fresh session cookies
-        window.location.href = "/";
-      }
+      // Full page reload so middleware and server components pick up fresh session cookies
+      window.location.href = "/";
     } catch (err: any) {
-      setErrorMsg(err.message || "Invalid login credentials. Please try again.");
+      setErrorMsg(err.message || "Unable to reach server. Please check your connection and try again.");
     } finally {
       setLoading(false);
     }

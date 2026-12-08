@@ -16,7 +16,7 @@ import {
   ArrowUpRight
 } from "lucide-react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
+import { getAuthHeaders } from "@/lib/supabase/client";
 import { Order, OrderStatus } from "@/types/database";
 import { formatCurrency, formatDate, getOrderStatusBadgeColor, getOrderStatusLabel } from "@/lib/utils";
 
@@ -34,16 +34,17 @@ export default function DashboardPage() {
   const fetchDashboardData = async () => {
     setLoading(true);
     try {
-      const supabase = createClient();
+      const headers = await getAuthHeaders();
 
-      // 1. Fetch Orders
-      const { data: ordersData } = await supabase
-        .from("orders")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(10);
+      const [ordersRes, productsRes] = await Promise.all([
+        fetch("/api/orders", { headers, cache: "no-store" }),
+        fetch("/api/products", { headers, cache: "no-store" }),
+      ]);
 
-      const fetchedOrders: Order[] = ordersData || [];
+      const ordersJson = ordersRes.ok ? await ordersRes.json() : { orders: [] };
+      const productsJson = productsRes.ok ? await productsRes.json() : { products: [] };
+
+      const fetchedOrders: Order[] = (ordersJson.orders || []).slice(0, 10);
       setOrders(fetchedOrders);
 
       // Compute order KPIs
@@ -64,21 +65,15 @@ export default function DashboardPage() {
         }
       });
 
-      // 2. Fetch Products for stock alerts
-      const { data: productsData } = await supabase
-        .from("products")
-        .select("id, stock_quantity");
-
+      const productsData: any[] = productsJson.products || [];
       let lowStock = 0;
-      let totalActive = productsData ? productsData.length : 0;
+      const totalActive = productsData.length;
 
-      if (productsData) {
-        productsData.forEach((p) => {
-          if ((p.stock_quantity ?? 0) <= 10) {
-            lowStock += 1;
-          }
-        });
-      }
+      productsData.forEach((p) => {
+        if ((p.stock_quantity ?? 0) <= 10) {
+          lowStock += 1;
+        }
+      });
 
       setStats({
         todayOrders,

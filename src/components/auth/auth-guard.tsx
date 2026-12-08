@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { ShieldCheck } from "lucide-react";
 
 export function AdminAuthGuard({ children }: { children: React.ReactNode }) {
@@ -9,47 +8,33 @@ export function AdminAuthGuard({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let isMounted = true;
-    try {
-      // Support local admin session cookie (consistent with middleware)
-      if (typeof document !== "undefined" && document.cookie.includes("guildclub_admin_session")) {
-        setIsAuthenticated(true);
-        return;
-      }
 
-      const supabase = createClient();
+    // Support local admin session cookie (consistent with middleware & E2E tests)
+    if (typeof document !== "undefined" && document.cookie.includes("guildclub_admin_session")) {
+      setIsAuthenticated(true);
+      return;
+    }
 
-      supabase.auth.getSession().then(({ data }) => {
+    fetch("/api/auth/verify", { cache: "no-store" })
+      .then((res) => {
         if (!isMounted) return;
-        if (data?.session?.user) {
+        if (res.ok) {
           setIsAuthenticated(true);
         } else {
           setIsAuthenticated(false);
           window.location.href = "/login";
         }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setIsAuthenticated(false);
+          window.location.href = "/login";
+        }
       });
 
-      const { data: authListener } = supabase.auth.onAuthStateChange(
-        (_event, session) => {
-          if (!isMounted) return;
-          if (!session?.user) {
-            setIsAuthenticated(false);
-            window.location.href = "/login";
-          } else {
-            setIsAuthenticated(true);
-          }
-        }
-      );
-
-      return () => {
-        isMounted = false;
-        authListener.subscription.unsubscribe();
-      };
-    } catch {
-      if (isMounted) {
-        setIsAuthenticated(false);
-        window.location.href = "/login";
-      }
-    }
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   if (isAuthenticated === null) {

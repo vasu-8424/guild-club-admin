@@ -5,7 +5,7 @@
       "D:\\guildclub admin\\node_modules\\@playwright\\test\\cli.js",
       "test",
       "tests/auth/login.spec.ts",
-      "--project=Desktop Chrome"
+      "tests/dashboard/dashboard.spec.ts"
     ],
     "configFile": "D:\\guildclub admin\\playwright.config.ts",
     "rootDir": "D:/guildclub admin/tests",
@@ -94,6 +94,44 @@
         "dependencies": [],
         "ignoreSnapshots": false,
         "__projectId": "Desktop Chrome"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\guildclub admin\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Mobile Chrome",
+        "testDir": "D:\\guildclub admin\\tests",
+        "snapshotDir": "D:\\guildclub admin\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "trace": "on",
+          "screenshot": "on",
+          "video": "on",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "Mobile Chrome"
       }
     ],
     "quiet": false,
@@ -163,12 +201,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4485,
+                      "duration": 7219,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-17T13:28:59.801Z",
+                      "startTime": "2026-12-07T13:55:11.221Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -213,12 +251,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2272,
+                      "duration": 4345,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-17T13:29:08.321Z",
+                      "startTime": "2026-12-07T13:55:21.622Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -263,12 +301,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1685,
+                      "duration": 3559,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-17T13:29:10.702Z",
+                      "startTime": "2026-12-07T13:55:26.155Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -313,12 +351,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5416,
+                      "duration": 4007,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-17T13:29:12.489Z",
+                      "startTime": "2026-12-07T13:55:29.877Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -363,12 +401,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 13190,
+                      "duration": 21311,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-17T13:29:18.324Z",
+                      "startTime": "2026-12-07T13:55:34.072Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -396,6 +434,573 @@
               "file": "auth/login.spec.ts",
               "line": 68,
               "column": 7
+            },
+            {
+              "title": "renders login page with branding and core form controls",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4320,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T13:56:15.247Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--4c1a7-ding-and-core-form-controls-Mobile-Chrome\\test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--4c1a7-ding-and-core-form-controls-Mobile-Chrome\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--4c1a7-ding-and-core-form-controls-Mobile-Chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "231ca1f0f4db3e4958c3-75ea5369955ea6981944",
+              "file": "auth/login.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "password visibility toggle switches input type between password and text",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4194,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T13:56:20.111Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--22854-e-between-password-and-text-Mobile-Chrome\\test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--22854-e-between-password-and-text-Mobile-Chrome\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--22854-e-between-password-and-text-Mobile-Chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "231ca1f0f4db3e4958c3-66481c591fc566a867c7",
+              "file": "auth/login.spec.ts",
+              "line": 22,
+              "column": 7
+            },
+            {
+              "title": "Auto Fill button populates default administrator credentials",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3720,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T13:56:24.664Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--cfd23-t-administrator-credentials-Mobile-Chrome\\test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--cfd23-t-administrator-credentials-Mobile-Chrome\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--cfd23-t-administrator-credentials-Mobile-Chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "231ca1f0f4db3e4958c3-1cd9f14ac4179d12655d",
+              "file": "auth/login.spec.ts",
+              "line": 38,
+              "column": 7
+            },
+            {
+              "title": "submitting invalid credentials displays error message safely",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4584,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T13:56:28.652Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--7a552-splays-error-message-safely-Mobile-Chrome\\test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--7a552-splays-error-message-safely-Mobile-Chrome\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--7a552-splays-error-message-safely-Mobile-Chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "231ca1f0f4db3e4958c3-3327013399263b4a4111",
+              "file": "auth/login.spec.ts",
+              "line": 53,
+              "column": 7
+            },
+            {
+              "title": "unauthenticated access to protected routes redirects to /login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21128,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T13:56:33.669Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--ed133-d-routes-redirects-to-login-Mobile-Chrome\\test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--ed133-d-routes-redirects-to-login-Mobile-Chrome\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\guildclub admin\\test-results\\auth-login-Authentication--ed133-d-routes-redirects-to-login-Mobile-Chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "231ca1f0f4db3e4958c3-df4583e3a4476d386e5e",
+              "file": "auth/login.spec.ts",
+              "line": 68,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "dashboard\\dashboard.spec.ts",
+      "file": "dashboard/dashboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Dashboard Overview - /",
+          "file": "dashboard/dashboard.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "renders dashboard header and operator branding",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Desktop Chrome",
+                  "projectName": "Desktop Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8035,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T13:55:55.905Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-39315-eader-and-operator-branding-Desktop-Chrome\\test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-39315-eader-and-operator-branding-Desktop-Chrome\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-39315-eader-and-operator-branding-Desktop-Chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "747340cde928aa6c3216-c5cbf50cca05592a3b9a",
+              "file": "dashboard/dashboard.spec.ts",
+              "line": 10,
+              "column": 7
+            },
+            {
+              "title": "displays four core KPI telemetry cards",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Desktop Chrome",
+                  "projectName": "Desktop Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4418,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T13:56:04.267Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-f29d6-ur-core-KPI-telemetry-cards-Desktop-Chrome\\test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-f29d6-ur-core-KPI-telemetry-cards-Desktop-Chrome\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-f29d6-ur-core-KPI-telemetry-cards-Desktop-Chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "747340cde928aa6c3216-4f1454d0aa657a2a6916",
+              "file": "dashboard/dashboard.spec.ts",
+              "line": 33,
+              "column": 7
+            },
+            {
+              "title": "quick operational shortcuts navigate to respective modules",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Desktop Chrome",
+                  "projectName": "Desktop Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3913,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T13:56:08.932Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-81b1b-igate-to-respective-modules-Desktop-Chrome\\test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-81b1b-igate-to-respective-modules-Desktop-Chrome\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-81b1b-igate-to-respective-modules-Desktop-Chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "747340cde928aa6c3216-a367d89e071827789d76",
+              "file": "dashboard/dashboard.spec.ts",
+              "line": 53,
+              "column": 7
+            },
+            {
+              "title": "renders dashboard header and operator branding",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4391,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T13:56:55.555Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-39315-eader-and-operator-branding-Mobile-Chrome\\test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-39315-eader-and-operator-branding-Mobile-Chrome\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-39315-eader-and-operator-branding-Mobile-Chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "747340cde928aa6c3216-b4686846048c88b70265",
+              "file": "dashboard/dashboard.spec.ts",
+              "line": 10,
+              "column": 7
+            },
+            {
+              "title": "displays four core KPI telemetry cards",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4077,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T13:57:00.216Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-f29d6-ur-core-KPI-telemetry-cards-Mobile-Chrome\\test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-f29d6-ur-core-KPI-telemetry-cards-Mobile-Chrome\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-f29d6-ur-core-KPI-telemetry-cards-Mobile-Chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "747340cde928aa6c3216-f90f8c6ddac84f0e9817",
+              "file": "dashboard/dashboard.spec.ts",
+              "line": 33,
+              "column": 7
+            },
+            {
+              "title": "quick operational shortcuts navigate to respective modules",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3787,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T13:57:04.519Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-81b1b-igate-to-respective-modules-Mobile-Chrome\\test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-81b1b-igate-to-respective-modules-Mobile-Chrome\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\guildclub admin\\test-results\\dashboard-dashboard-Dashbo-81b1b-igate-to-respective-modules-Mobile-Chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "747340cde928aa6c3216-509f8b196b97e865b502",
+              "file": "dashboard/dashboard.spec.ts",
+              "line": 53,
+              "column": 7
             }
           ]
         }
@@ -404,9 +1009,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-17T13:28:58.184Z",
-    "duration": 33823.293000000005,
-    "expected": 5,
+    "startTime": "2026-12-07T13:54:49.056Z",
+    "duration": 140553.647,
+    "expected": 16,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
